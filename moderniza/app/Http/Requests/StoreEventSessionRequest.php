@@ -27,7 +27,14 @@ class StoreEventSessionRequest extends FormRequest
         // title: obligatorio, texto, máx. 120 · description: opcional, texto, máx. 5000
         // starts_at: obligatoria, fecha · ends_at: obligatoria, fecha, POSTERIOR a starts_at
         // room: obligatoria, texto, máx. 80 · capacity: obligatorio, entero, entre 1 y 5000
-        return [];
+        return [
+            'title' => ['required', 'string', 'max:120'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'starts_at' => ['required', 'date'],
+            'ends_at' => ['required', 'date', 'after:starts_at'],
+            'room' => ['required', 'string', 'max:80'],
+            'capacity' => ['required', 'integer', 'min:1', 'max:5000'],
+        ];
     }
 
     /**
