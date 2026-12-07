@@ -17,18 +17,22 @@ return new class extends Migration
         Schema::create('event_sessions', function (Blueprint $table) {
             $table->id();
 
-            // TODO T3-1: claves externas hacia accounts e events (borrado en cascada).
-            // ¡Ojo! En Attendize accounts.id y events.id son INT UNSIGNED
-            // (increments), no BIGINT. foreignId() crea BIGINT y MySQL rechazaría
-            // la clave externa. Usa unsignedInteger() + foreign().
+            $table->unsignedInteger('account_id');
+            $table->unsignedInteger('event_id');
+            $table->foreign('account_id')->references('id')->on('accounts')->cascadeOnDelete();
+            $table->foreign('event_id')->references('id')->on('events')->cascadeOnDelete();
 
-            // TODO T3-1: columnas de la sesión: title (120), description (texto, opcional),
-            // starts_at, ends_at, room (80) y capacity (entero sin signo).
+            $table->string('title', 120);
+            $table->text('description')->nullable();
+            $table->dateTime('starts_at');
+            $table->dateTime('ends_at');
+            $table->string('room', 80);
+            $table->unsignedInteger('capacity');
 
             $table->boolean('is_published')->default(false);
             $table->timestamps();
 
-            // TODO T3-1: índice para listar rápido las sesiones de un evento de una cuenta.
+            $table->index(['account_id', 'event_id', 'starts_at']);
         });
     }
 
