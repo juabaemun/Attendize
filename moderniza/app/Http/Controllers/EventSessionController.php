@@ -64,8 +64,9 @@ class EventSessionController extends Controller
      */
     private function findOwnEvent(Request $request, int $eventId): Event
     {
-        // TODO T3-4: busca el evento por id DENTRO de la cuenta del usuario (criterio A4).
-        // Pista: mira cómo filtra EventController::index() y usa firstOrFail().
-        abort(501, 'TODO T3-4: falta implementar findOwnEvent().');
+        return Event::query()
+        ->ofAccount($request->user()->account_id)
+        ->whereKey($eventId)
+        ->firstOrFail();
     }
 }
