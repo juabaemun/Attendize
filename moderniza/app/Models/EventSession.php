@@ -21,13 +21,16 @@ class EventSession extends Model
     // TODO T3-2: indica qué campos se pueden asignar en masa.
     // Pista: solo los que escribe el organizador en el formulario.
     // ¿Debe estar account_id o event_id? Justifícalo en tu Pull Request.
-    protected $fillable = [];
+    protected $fillable = ['title', 'description', 'starts_at', 'ends_at', 'room', 'capacity'];
 
     protected function casts(): array
-    {
-        // TODO T3-2: convierte starts_at y ends_at a fecha y capacity a entero.
-        return [];
-    }
+{
+    return [
+        'starts_at' => 'datetime',
+        'ends_at' => 'datetime',
+        'capacity' => 'integer',
+    ];
+}
 
     public function event(): BelongsTo
     {
