@@ -28,6 +28,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/events/{eventId}/sessions/create', [EventSessionController::class, 'create'])
         ->whereNumber('eventId')->name('events.sessions.create');
 
-    // TODO T3-5: ruta POST /events/{eventId}/sessions -> EventSessionController@store
-    // con nombre 'events.sessions.store' (mira las rutas GET de arriba).
+    Route::post('/events/{eventId}/sessions', [EventSessionController::class, 'store'])
+    ->whereNumber('eventId')->name('events.sessions.store');
 });
