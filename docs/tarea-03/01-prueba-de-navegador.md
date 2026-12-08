@@ -21,6 +21,7 @@ Nueva sesión → resultado.
 | 5 | Rellenar datos válidos y pulsar «Guardar sesión» | El botón pone «Guardando…», vuelve al programa con «La sesión se ha creado correctamente.» y la sesión sale en la tabla | `06-sesion-creada.png` |
 | 6 | Escribir a mano `/events/2/sessions` (evento de la cuenta 2) | Página 404 | `03-404-evento-ajeno.png` |
 | 7 | Cerrar sesión y abrir `/events/1/sessions` | Redirige a `/login` | (sin captura) |
+| 8 | Abrir Attendize en `https://localhost:8081` e iniciar sesión | Se ve el panel y los eventos, sin cambios | `07-attendize-funciona.png` |
 
 ## Teclado
 
