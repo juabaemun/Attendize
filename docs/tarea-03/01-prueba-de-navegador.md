@@ -24,19 +24,19 @@ Nueva sesión → resultado.
 
 ## Teclado
 
-- [ ] Con `Tab` se recorre todo el formulario con foco visible y orden lógico.
-- [ ] Al primer `Tab` aparece «Saltar al contenido».
-- [ ] El formulario se envía con `Enter`.
+- [x] Con `Tab` se recorre todo el formulario con foco visible y orden lógico.
+- [x] Al primer `Tab` aparece «Saltar al contenido».
+- [x] El formulario se envía con `Enter`.
 
-Resultado: Correcto
+Resultado: Correcto. Foco visible en todos los campos, «Saltar al contenido» al primer Tab y envío con Enter.
 
 ## Móvil
 
-- [ ] A 375 px no hay desplazamiento horizontal.
-- [ ] A 320 px no hay desplazamiento horizontal.
+- [x] A 375 px no hay desplazamiento horizontal.
+- [x] A 320 px no hay desplazamiento horizontal.
 
-Resultado: Correcto
+Resultado: Correcto. Sin desplazamiento horizontal a 375 px ni a 320 px.
 
 ## Resultado global
 
-8/12/2026 - Navegador firefox - Todos los resultados fueron correctos
+Fecha: 08/12/2026. Navegador: Firefox 161.0.1 (64-bit). Los 7 pasos dieron el resultado esperado, sin incidencias.
