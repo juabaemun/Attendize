@@ -40,4 +40,4 @@ Resultado: Correcto. Sin desplazamiento horizontal a 375 px ni a 320 px.
 
 ## Resultado global
 
-Fecha: 08/12/2026. Navegador: Firefox 161.0.1 (64-bit). Los 7 pasos dieron el resultado esperado, sin incidencias.
+Fecha: 08/12/2026. Navegador: Firefox 161.0.1 (64-bit). Los 8 pasos dieron el resultado esperado, sin incidencias.
