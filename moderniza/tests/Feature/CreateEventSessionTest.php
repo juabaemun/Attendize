@@ -37,19 +37,30 @@ class CreateEventSessionTest extends TestCase
     /** A3 · Datos inválidos: no se crea nada y se informa de cada error. */
     public function test_los_datos_invalidos_se_rechazan(): void
     {
-        // TODO T3-7: prepara un usuario y un evento de SU cuenta, envía datos inválidos
-        // (título vacío, fin anterior al inicio, aforo 0) y comprueba:
-        // - assertSessionHasErrors(['title', 'ends_at', 'capacity'])
-        // - assertDatabaseCount('event_sessions', 0)
-        $this->markTestIncomplete('TODO T3-7');
+        $user = User::factory()->create();
+        $event = Event::factory()->create(['account_id' => $user->account_id]);
+
+        $response = $this->actingAs($user)->post("/events/{$event->id}/sessions", array_merge($this->validData(), [
+            'title' => '',
+            'ends_at' => '2027-03-12 09:00:00', // antes del inicio
+            'capacity' => 0,
+        ]));
+
+        $response->assertSessionHasErrors(['title', 'ends_at', 'capacity']);
+        $this->assertDatabaseCount('event_sessions', 0);
     }
 
     /** A4 · Sin permiso: un usuario NO puede crear sesiones en el evento de otra cuenta. */
     public function test_no_puedo_crear_sesiones_en_un_evento_de_otra_cuenta(): void
     {
-        // TODO T3-7: crea un usuario y un evento de OTRA cuenta, intenta crear la sesión
-        // y comprueba que la respuesta es 404 (assertNotFound) y que no hay filas.
-        $this->markTestIncomplete('TODO T3-7');
+        $user = User::factory()->create();
+        $otherEvent = Event::factory()->create(); // es de OTRA cuenta
+
+        $this->actingAs($user)
+            ->post("/events/{$otherEvent->id}/sessions", $this->validData())
+            ->assertNotFound();
+
+        $this->assertDatabaseCount('event_sessions', 0);
     }
 
     /** A4 · Tampoco se puede ver el programa de un evento ajeno escribiendo la URL. */
