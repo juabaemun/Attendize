@@ -16,6 +16,68 @@ Navegador
 
 > **Limitación conocida:** cada aplicación tiene su propio inicio de sesión. Si estás dentro de Attendize, tienes que iniciar sesión también en Moderniza.
 
+## Estado de la Tarea 3: crear una sesión del programa
+
+La operación **crear una sesión** (título, descripción opcional, inicio, fin,
+sala y aforo) funciona de principio a fin: formulario React con TypeScript →
+Inertia.js → Laravel (validación y permiso) → MySQL → mensaje y listado.
+
+### Qué proporcionaba la plantilla y qué he completado
+
+| TODO | Archivo | Qué he hecho |
+|---|---|---|
+| T3-1 | `database/migrations/…_create_event_sessions_table.php` | Columnas, claves externas hacia `accounts` y `events` e índice `(account_id, event_id, starts_at)` |
+| T3-2 | `app/Models/EventSession.php`, `Event.php` | `$fillable` sin `account_id` ni `event_id`, conversiones de tipo y relación `sessions()` |
+| T3-3 | `app/Http/Requests/StoreEventSessionRequest.php` | Reglas de validación (título, fechas, sala y aforo de 1 a 5000) |
+| T3-4 | `EventSessionController::findOwnEvent()` | Solo eventos de la cuenta del usuario; 404 en los demás |
+| T3-5 | `EventSessionController::store()`, `routes/web.php` | Guarda con `validated()`, pone cuenta y evento desde el servidor y redirige |
+| T3-6 | `resources/js/pages/Sessions/Create.tsx` | Campos que faltaban, envío con Inertia y botón «Guardando…» |
+| T3-7 | `tests/Feature/CreateEventSessionTest.php` | Pruebas de datos inválidos y de evento de otra cuenta |
+
+Todo lo demás (login con usuarios de Attendize, «Mis eventos», `Field`,
+`Layout`, `PasoAPasoTest`) lo proporcionaba la plantilla.
+
+### Cómo ejecutarlo y comprobarlo
+
+```bash
+# Arrancar solo lo necesario (no reconstruye las imágenes de Attendize)
+docker compose up -d db moderniza moderniza-vite
+
+# Aplicar la migración
+docker compose exec moderniza php artisan migrate
+
+# Pruebas del servidor y tipos de TypeScript
+docker compose exec moderniza php artisan test
+docker compose exec moderniza-vite npm run types
+```
+
+Resultado: 21 pruebas en verde (78 aserciones), ninguna incompleta, y
+`npm run types` sin errores.
+
+Recorrido en el navegador (guion en
+[`docs/tarea-03/01-prueba-de-navegador.md`](../docs/tarea-03/01-prueba-de-navegador.md)):
+`http://localhost:8000` → Mis eventos → Programa de sesiones → Nueva sesión.
+
+### Decisiones
+
+- Ante un evento de otra cuenta se responde **404 y no 403**, para no revelar
+  que existe.
+- Se usa `$request->validated()` y no `all()`; `account_id` y `event_id` los
+  pone el servidor y no están en `$fillable`.
+- La validación vive solo en el servidor; el formulario usa `noValidate`.
+
+### Evidencias y documentación
+
+- Capturas y persistencia: [`docs/tarea-03/evidencias/`](../docs/tarea-03/evidencias/)
+- Reflexión: [`docs/tarea-03/00-de-la-propuesta-al-enfoque.md`](../docs/tarea-03/00-de-la-propuesta-al-enfoque.md)
+
+### Incidencias y limitaciones
+
+- Issue #2: los hashes `$2a$` de Attendize eran rechazados por Laravel 13; en
+  desarrollo se restablecieron las contraseñas de dos cuentas ficticias.
+- Cada aplicación tiene su propio inicio de sesión.
+- Esta tarea solo cubre **crear** sesiones: no hay edición ni borrado.
+
 ---
 
 ## 1. Puesta en marcha (una sola vez)
