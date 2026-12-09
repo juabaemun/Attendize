@@ -7,7 +7,7 @@ Nueva sesión → resultado.
 
 - Servicios arrancados (`docker compose up -d db moderniza moderniza-vite`).
 - Moderniza en `http://localhost:8000`.
-- Usuario de la cuenta 1 (`jjbaeza@gmail.com`) con el evento 1.
+- Usuario de la cuenta 1 (`usuario@gmail.com`) con el evento 1.
 - Existen eventos de la cuenta 2 (ids 2 y 3) para la prueba de permiso.
 
 ## Pasos y resultado esperado
