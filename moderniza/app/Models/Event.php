@@ -43,7 +43,7 @@ class Event extends Model
     // TODO T3-2: relación "un evento tiene muchas sesiones" (hasMany EventSession), ordenadas por starts_at.
     public function sessions(): HasMany
     {
-        // Escribe aquí la relación.
+        return $this->hasMany(EventSession::class)->orderBy('starts_at');
     }
 
     /**

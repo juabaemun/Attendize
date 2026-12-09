@@ -35,7 +35,7 @@ export default function SessionsCreate({ event }: Props) {
 
     function submit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        // TODO T3-6: envía el formulario con Inertia a POST /events/{id}/sessions.
+        post(`/events/${event.id}/sessions`, { preserveScroll: true });
         // Pista: usa post(...) de useForm. Conserva la posición (preserveScroll).
     }
 
@@ -63,13 +63,49 @@ export default function SessionsCreate({ event }: Props) {
                     />
                 </Field>
 
-                {/* TODO T3-6: añade los campos Inicio (starts_at) y Fin (ends_at) con type="datetime-local". */}
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Inicio" id="starts_at" error={errors.starts_at}>
+                        <input
+                            type="datetime-local"
+                            value={data.starts_at}
+                            onChange={(e) => setData('starts_at', e.target.value)}
+                        />
+                    </Field>
 
-                {/* TODO T3-6: añade los campos Sala (room, texto) y Aforo (capacity, type="number"). */}
+                    <Field label="Fin" id="ends_at" error={errors.ends_at}>
+                        <input
+                            type="datetime-local"
+                            value={data.ends_at}
+                            onChange={(e) => setData('ends_at', e.target.value)}
+                        />
+                    </Field>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Sala" id="room" error={errors.room}>
+                        <input
+                            type="text"
+                            maxLength={80}
+                            value={data.room}
+                            onChange={(e) => setData('room', e.target.value)}
+                        />
+                    </Field>
+
+                    <Field label="Aforo" id="capacity" hint="Número de plazas (1 a 5000)." error={errors.capacity}>
+                        <input
+                            type="number"
+                            min={1}
+                            max={5000}
+                            value={data.capacity}
+                            onChange={(e) => setData('capacity', e.target.value)}
+                        />
+                    </Field>
+                </div>
 
                 <div className="flex flex-wrap gap-3">
-                    {/* TODO T3-6: mientras se envía (processing), desactiva el botón y muestra "Guardando…". */}
-                    <button type="submit" className="btn-primary">Guardar sesión</button>
+                    <button type="submit" className="btn-primary" disabled={processing}>
+                    {processing ? 'Guardando…' : 'Guardar sesión'}
+                </button>
                     <Link href={`/events/${event.id}/sessions`} className="btn-secondary">
                         Cancelar
                     </Link>

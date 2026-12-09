@@ -49,12 +49,16 @@ class EventSessionController extends Controller
     /** Guarda una sesión nueva (criterios A2, A3 y A4). */
     public function store(StoreEventSessionRequest $request, int $eventId): RedirectResponse
     {
-        // TODO T3-5: implementa la creación de la sesión.
-        // 1. Localiza el evento con findOwnEvent() (si no es de tu cuenta -> 404).
-        // 2. Crea la sesión SOLO con los datos validados: $request->validated().
-        // 3. Asigna account_id y event_id EN EL SERVIDOR (no desde el formulario).
-        // 4. Guarda y redirige al listado con el mensaje flash 'success'.
-        abort(501, 'TODO T3-5: falta implementar store().');
+        $event = $this->findOwnEvent($request, $eventId);
+
+        $session = new EventSession($request->validated());
+        $session->account_id = $request->user()->account_id;
+        $session->event_id = $event->id;
+        $session->save();
+
+        return redirect()
+            ->route('events.sessions.index', $event->id)
+            ->with('success', 'La sesión se ha creado correctamente.');
     }
 
     /**
@@ -64,8 +68,9 @@ class EventSessionController extends Controller
      */
     private function findOwnEvent(Request $request, int $eventId): Event
     {
-        // TODO T3-4: busca el evento por id DENTRO de la cuenta del usuario (criterio A4).
-        // Pista: mira cómo filtra EventController::index() y usa firstOrFail().
-        abort(501, 'TODO T3-4: falta implementar findOwnEvent().');
+        return Event::query()
+        ->ofAccount($request->user()->account_id)
+        ->whereKey($eventId)
+        ->firstOrFail();
     }
 }
