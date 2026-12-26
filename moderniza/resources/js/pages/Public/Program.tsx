@@ -35,11 +35,21 @@ export default function PublicProgram({ event }: Props) {
 
     const loadSessions = useCallback(async (signal?: AbortSignal) => {
         setState({ status: 'loading' });
-        // TODO T4-4: pide las sesiones a la API con fetch() y actualiza el estado.
-        // 1. fetch(`/api/events/${event.id}/sessions`, { headers: { Accept: 'application/json' }, signal })
-        // 2. Si la respuesta no es ok (response.ok === false) -> estado 'error' con un mensaje comprensible.
-        // 3. Si es ok -> const body: PublicSessionsResponse = await response.json(); estado 'ready'.
-        // 4. Si falla la red (catch) -> estado 'error'. Ignora el error si se ha abortado (signal.aborted).
+        try {
+            const response = await fetch(`/api/events/${event.id}/sessions`, {
+                headers: { Accept: 'application/json' },
+                signal,
+            });
+            if (!response.ok) {
+                setState({ status: 'error', message: `No se ha podido cargar el programa (error ${response.status}).` });
+                return;
+            }
+            const body: PublicSessionsResponse = await response.json();
+            setState({ status: 'ready', sessions: body.data });
+        } catch {
+            if (signal?.aborted) return;
+            setState({ status: 'error', message: 'No hay conexión con el servidor. Inténtalo de nuevo.' });
+        }
     }, [event.id]);
 
     useEffect(() => {

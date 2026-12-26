@@ -55,16 +55,21 @@ class SessionOverlapTest extends TestCase
     /** Caso límite: empezar justo cuando termina la otra NO es solape. */
     public function test_permite_una_sesion_que_empieza_cuando_termina_la_anterior(): void
     {
-        // TODO T4-5: crea en Aula 1 una sesión de 11:00 a 12:00 y comprueba que
-        // NO hay errores (assertSessionHasNoErrors) y que hay 2 filas en event_sessions.
-        $this->markTestIncomplete('TODO T4-5');
+        $this->actingAs($this->user)
+            ->post($this->url(), $this->data('Aula 1', '11:00', '12:00'))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseCount('event_sessions', 2);
     }
 
     /** Mismo horario en OTRA sala sí se permite. */
     public function test_permite_el_mismo_horario_en_otra_sala(): void
     {
-        // TODO T4-5: crea en "Aula 2" una sesión de 10:00 a 11:00 y comprueba que se guarda.
-        $this->markTestIncomplete('TODO T4-5');
+        $this->actingAs($this->user)
+            ->post($this->url(), $this->data('Aula 2', '10:00', '11:00'))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseCount('event_sessions', 2);
     }
 
     /** La regla es por evento: la misma sala en OTRO evento no cuenta. */
