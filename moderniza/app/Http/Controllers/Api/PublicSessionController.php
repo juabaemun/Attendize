@@ -19,9 +19,17 @@ class PublicSessionController extends Controller
 {
     public function index(int $eventId): AnonymousResourceCollection
     {
-        // TODO T4-3: busca el evento PUBLICADO (is_live = true) o responde 404 (firstOrFail),
-        // y devuelve SOLO sus sesiones publicadas (is_published = true) ordenadas por starts_at,
-        // usando PublicSessionResource::collection(...). Añade el evento con ->additional(...).
-        abort(501, 'TODO T4-3: falta implementar la API.');
+        $event = Event::query()
+            ->where('is_live', true)
+            ->whereKey($eventId)
+            ->firstOrFail();
+
+        $sessions = $event->sessions()
+            ->where('is_published', true)
+            ->get();
+
+        return PublicSessionResource::collection($sessions)->additional([
+            'event' => ['id' => $event->id, 'title' => $event->title],
+        ]);
     }
 }
