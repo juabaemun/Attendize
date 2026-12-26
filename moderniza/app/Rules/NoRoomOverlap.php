@@ -59,9 +59,17 @@ class NoRoomOverlap implements DataAwareRule, ValidationRule
             return;
         }
 
-        // TODO T4-1: comprueba si ya existe una sesión que se solape en la misma sala.
-        // Busca en EventSession: mismo event_id, misma account_id, misma room ($value),
-        // starts_at < $end  Y  ends_at > $start  (y que no sea $this->ignoreSessionId).
-        // Si existe, llama a $fail('La sala ... ya está ocupada en ese horario.').
+        $solapada = EventSession::query()
+            ->where('event_id', $this->eventId)
+            ->where('account_id', $this->accountId)
+            ->where('room', $value)
+            ->where('starts_at', '<', $end)
+            ->where('ends_at', '>', $start)
+            ->when($this->ignoreSessionId, fn ($query) => $query->whereKeyNot($this->ignoreSessionId))
+            ->exists();
+
+        if ($solapada) {
+            $fail('La sala ":input" ya está ocupada en ese horario por otra sesión de este evento.');
+        }
     }
 }
