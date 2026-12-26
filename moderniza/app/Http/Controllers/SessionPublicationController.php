@@ -21,8 +21,16 @@ class SessionPublicationController extends Controller
             ['is_published.required' => 'Indica si la sesión se publica o se retira.'],
         );
 
-        // TODO T4-2: localiza la sesión SOLO dentro de la cuenta del usuario y del evento de la ruta
-        // (si no, 404), cambia is_published, guarda y vuelve atrás con un mensaje 'success'.
-        abort(501, 'TODO T4-2: falta implementar la publicación.');
+        $session = EventSession::query()
+            ->where('account_id', $request->user()->account_id)
+            ->where('event_id', $eventId)
+            ->findOrFail($sessionId);
+
+        $session->is_published = $data['is_published'];
+        $session->save();
+
+        return back()->with('success', $session->is_published
+            ? "La sesión \"{$session->title}\" está publicada en el programa."
+            : "La sesión \"{$session->title}\" se ha retirado del programa.");
     }
 }

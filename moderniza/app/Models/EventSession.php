@@ -29,6 +29,7 @@ class EventSession extends Model
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',
         'capacity' => 'integer',
+        'is_published' => 'boolean',
     ];
 }
 

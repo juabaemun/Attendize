@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import Layout from '../../components/Layout';
 import type { EventSummary, SessionListItem } from '../../types/models';
+import PublishButton from '../../components/PublishButton';
 
 interface Props {
     event: EventSummary;
@@ -18,6 +19,11 @@ export default function SessionsIndex({ event, sessions }: Props) {
                 <Link href="/events" className="btn-secondary">
                     Volver a mis eventos
                 </Link>
+                {event.is_live && (
+                    <Link href={`/eventos/${event.id}/programa`} className="self-center underline">
+                        Ver programa público
+                    </Link>
+                 )}
             </div>
 
             {sessions.length === 0 ? (
@@ -31,7 +37,9 @@ export default function SessionsIndex({ event, sessions }: Props) {
                                 <th scope="col" className="py-2 pr-3">Sesión</th>
                                 <th scope="col" className="py-2 pr-3">Horario</th>
                                 <th scope="col" className="py-2 pr-3">Sala</th>
-                                <th scope="col" className="py-2">Aforo</th>
+                                <th scope="col" className="py-2 pr-3">Aforo</th>
+                                <th scope="col" className="py-2 pr-3">Estado</th>
+                                <th scope="col" className="py-2">Acción</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -40,7 +48,16 @@ export default function SessionsIndex({ event, sessions }: Props) {
                                     <td className="py-2 pr-3">{s.title}</td>
                                     <td className="py-2 pr-3">{s.starts_at}–{s.ends_at}</td>
                                     <td className="py-2 pr-3">{s.room}</td>
-                                    <td className="py-2">{s.capacity}</td>
+                                    <td className="py-2 pr-3">{s.capacity}</td>
+                                    <td className="py-2 pr-3">{s.is_published ? 'Publicada' : 'Borrador'}</td>
+                                    <td className="py-2">
+                                        <PublishButton
+                                            eventId={event.id}
+                                            sessionId={s.id}
+                                            sessionTitle={s.title}
+                                            isPublished={s.is_published}
+                                        />
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>

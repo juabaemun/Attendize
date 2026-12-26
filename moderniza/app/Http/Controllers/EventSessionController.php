@@ -24,7 +24,11 @@ class EventSessionController extends Controller
         $event = $this->findOwnEvent($request, $eventId);
 
         return Inertia::render('Sessions/Index', [
-            'event' => ['id' => $event->id, 'title' => $event->title],
+            'event' => [
+                'id' => $event->id,
+                'title' => $event->title,
+                'is_live' => (bool) $event->is_live, // nueva
+            ],
             'sessions' => $event->sessions()->get()->map(fn (EventSession $session) => [
                 'id' => $session->id,
                 'title' => $session->title,
@@ -32,6 +36,7 @@ class EventSessionController extends Controller
                 'ends_at' => $session->ends_at->format('H:i'),
                 'room' => $session->room,
                 'capacity' => $session->capacity,
+                'is_published' => $session->is_published, // nueva
             ]),
         ]);
     }
