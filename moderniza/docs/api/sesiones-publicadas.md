@@ -19,7 +19,21 @@ Lo consume la vista React `resources/js/pages/Public/Program.tsx`.
 
 ## Respuesta 200 OK
 
-<!-- TODO T4-3: completa el ejemplo de respuesta con los campos que devuelve tu PublicSessionResource. -->
+{
+  "data": [
+    {
+      "id": 1,
+      "title": "Accesibilidad web en la práctica",
+      "description": null,
+      "starts_at": "2026-12-07T14:02:00+01:00",
+      "ends_at": "2026-12-08T13:02:00+01:00",
+      "room": "Aula 3",
+      "capacity": 25
+    }
+  ],
+  "event": { "id": 1, "title": "Evento 2" }
+}
+```
 
 | Campo | Tipo | Descripción |
 |---|---|---|
@@ -37,7 +51,7 @@ Si el evento no tiene sesiones publicadas, `data` es una lista vacía `[]`.
 
 | Código | Cuándo | Cuerpo |
 |---|---|---|
-| `404 Not Found` | El evento no existe, está borrado o no está publicado en Attendize | `{ "message": "..." }` |
+| `404 Not Found` | El evento no existe, está borrado o no está publicado en Attendize | `{ "message": "| `404 Not Found` | El evento no existe, está borrado o no está publicado en Attendize | `{ "message": "El recurso solicitado no existe o no es público." }` |" }` |
 | `429 Too Many Requests` | Más de 60 peticiones por minuto desde la misma IP | `{ "message": "Too Many Attempts." }` |
 | `500` | Error interno (se registra en `storage/logs`) | `{ "message": "Server Error" }` |
 

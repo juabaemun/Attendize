@@ -18,8 +18,14 @@ class PublicSessionResource extends JsonResource
     /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
-        // TODO T4-3: devuelve id, title, description, starts_at y ends_at (formato ISO 8601,
-        // con ->toIso8601String()), room y capacity. NADA más.
-        return [];
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'description' => $this->description,
+            'starts_at' => $this->starts_at->toIso8601String(),
+            'ends_at' => $this->ends_at->toIso8601String(),
+            'room' => $this->room,
+            'capacity' => $this->capacity,
+        ];
     }
 }
