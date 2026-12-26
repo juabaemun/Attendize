@@ -30,10 +30,30 @@ class PublicSessionsApiTest extends TestCase
 
     public function test_solo_devuelve_sesiones_publicadas_y_ordenadas_por_inicio(): void
     {
-        // TODO T4-5: crea un evento publicado con 3 sesiones: una en borrador y dos publicadas
-        // (la de las 12:00 creada ANTES que la de las 09:00). Comprueba con assertJsonCount(2, 'data')
-        // y assertJsonPath que data.0 es la de las 09:00 y data.1 la de las 12:00.
-        $this->markTestIncomplete('TODO T4-5');
+        $event = Event::factory()->create(['is_live' => true]);
+
+        EventSession::factory()->forEvent($event)->create([
+            'title' => 'Borrador',
+            'is_published' => false,
+        ]);
+        EventSession::factory()->forEvent($event)->create([
+            'title' => 'Mediodía',
+            'is_published' => true,
+            'starts_at' => '2027-03-12 12:00:00',
+            'ends_at' => '2027-03-12 13:00:00',
+        ]);
+        EventSession::factory()->forEvent($event)->create([
+            'title' => 'Mañana',
+            'is_published' => true,
+            'starts_at' => '2027-03-12 09:00:00',
+            'ends_at' => '2027-03-12 10:00:00',
+        ]);
+
+        $this->getJson("/api/events/{$event->id}/sessions")
+            ->assertOk()
+            ->assertJsonCount(2, 'data')
+            ->assertJsonPath('data.0.title', 'Mañana')
+            ->assertJsonPath('data.1.title', 'Mediodía');
     }
 
     public function test_un_evento_no_publicado_en_attendize_responde_404(): void
