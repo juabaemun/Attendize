@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\NoRoomOverlap;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -32,7 +33,10 @@ class StoreEventSessionRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:5000'],
             'starts_at' => ['required', 'date'],
             'ends_at' => ['required', 'date', 'after:starts_at'],
-            'room' => ['required', 'string', 'max:80'],
+            'room' => [
+                'required', 'string', 'max:80',
+                new NoRoomOverlap((int) $this->route('eventId'), (int) $this->user()->account_id),
+            ],
             'capacity' => ['required', 'integer', 'min:1', 'max:5000'],
         ];
     }
