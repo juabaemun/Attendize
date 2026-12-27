@@ -80,6 +80,42 @@ Recorrido en el navegador (guion en
 
 ---
 
+## Estado de la Tarea 4: publicación, API, programa público y cambio de requisito
+
+| TODO | Archivo | Qué he hecho |
+|---|---|---|
+| T4-1 | `app/Rules/NoRoomOverlap.php`, `StoreEventSessionRequest.php` | **Cambio solicitado:** no se puede crear una sesión si la sala está ocupada en ese horario en el mismo evento |
+| T4-2 | `SessionPublicationController.php`, `EventSessionController::index()`, `Sessions/Index.tsx` | Publicar y retirar sesiones de la propia cuenta |
+| T4-3 | `Api/PublicSessionController.php`, `PublicSessionResource.php` | API REST con las sesiones publicadas y solo campos públicos |
+| T4-4 | `resources/js/pages/Public/Program.tsx` | Programa público con `fetch` y estados de carga, error, vacío y lista |
+| T4-5 | `SessionOverlapTest.php`, `PublicSessionsApiTest.php` | Casos aceptados del cambio y orden de la API |
+
+### Cómo comprobarlo
+
+```bash
+docker compose exec moderniza php artisan migrate
+docker compose exec moderniza php artisan test
+docker compose exec moderniza-vite npm run types
+```
+
+Resultado: 35 pruebas en verde (132 aserciones), ninguna incompleta, y `npm run types` sin errores.
+
+- Programa público (evento publicado en Attendize): `http://localhost:8000/eventos/{id}/programa`
+- API: `http://localhost:8000/api/events/{id}/sessions`
+
+### Documentación
+
+- Análisis, requisitos, pruebas y evidencias: [`docs/tarea-04/`](docs/tarea-04/)
+- API: [`docs/api/sesiones-publicadas.md`](docs/api/sesiones-publicadas.md)
+
+### Limitaciones
+
+- Dos envíos simultáneos podrían guardar dos sesiones solapadas.
+- Las salas se comparan por su nombre escrito: «Aula 1» y «Aula1» se consideran distintas.
+- Sigue sin haber edición ni borrado de sesiones.
+
+---
+
 ## 1. Puesta en marcha (una sola vez)
 
 Requisito: Attendize ya funciona con Docker (Tarea 1) y has creado en él al menos un organizador y un evento.
