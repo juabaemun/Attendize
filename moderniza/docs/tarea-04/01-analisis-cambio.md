@@ -8,7 +8,7 @@
 - Prioridad: obligatoria.
 - Fecha en que se comunicó: 14/12/2026.
 - Restricciones: la comprobación se hace en el servidor (Laravel); una sesión que empieza justo cuando termina otra no se solapa; la regla solo consulta sesiones de la propia cuenta; no se añaden servicios externos.
-- Issue: #N
+- Issue: #4
 
 ## 2. ¿Qué hace ahora la aplicación?
 
@@ -43,10 +43,10 @@ JOIN event_sessions b ON a.event_id = b.event_id AND a.room = b.room AND a.id < 
 | T4-1 Regla de solapes | 1,5 | |
 | T4-2 Publicar y retirar | 2 | |
 | T4-3 API REST | 2 | |
-| T4-4 Programa público | 2 | |
+| T4-4 Programa público | 3 | |
 | T4-5 Pruebas | 1,5 | |
 | Documentación, evidencias y Pull Requests | 2,5 | |
-| **Total** | **13** | |
+| **Total** | **14** | |
 
 La fecha de entrega recomendada es el 11/01/2027 y creo que llego. Orden: análisis, regla de solapes, publicación, API, programa público y pruebas. La API necesita que se pueda publicar y el programa público necesita la API.
 
